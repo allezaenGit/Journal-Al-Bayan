@@ -119,4 +119,4 @@ To protect sensitive credentials, manuscript files, and server-specific settings
 
 ## Audit & Maintenance
 
-This platform has been thoroughly analyzed, audited, and restored by **[Websiteku.id](https://www.websiteku.id)** — covering clean OJS `3.4.0.8` core reconstruction, malware & backdoor verification, `.htaccess` and public asset recovery, environment hardening, and Google Scholar indexing readiness.
+This platform has been thoroughly analyzed, audited, and restored by **[www.websiteku.id](https://www.websiteku.id)** — covering clean OJS `3.4.0.8` core reconstruction, malware & backdoor verification, `.htaccess` and public asset recovery, environment hardening, and Google Scholar indexing readiness.
