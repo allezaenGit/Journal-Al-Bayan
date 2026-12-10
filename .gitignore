@@ -3,7 +3,6 @@ config.inc.php
 
 # OJS private uploaded files & backups
 ojsdata/
-OLD_JOURNAL/
 
 # OJS runtime cache
 cache/*.php
