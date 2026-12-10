@@ -56,5 +56,5 @@
 
 ## Audit & Maintenance
 
-This platform has been thoroughly analyzed, audited, and restored by **[Websiteku.id](https://www.websiteku.id)** — including clean OJS `3.4.0.8` core reconstruction, security & malware verification, broken `.htaccess` & asset recovery, and Google Scholar indexing readiness.
+This platform has been thoroughly analyzed, audited, and restored by **[www.websiteku.id](https://www.websiteku.id)** — including clean OJS `3.4.0.8` core reconstruction, security & malware verification, broken `.htaccess` & asset recovery, and Google Scholar indexing readiness.
 
