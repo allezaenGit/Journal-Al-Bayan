@@ -1,0 +1,23 @@
+# OJS local config & secrets
+config.inc.php
+
+# OJS private uploaded files & backups
+ojsdata/
+OLD_JOURNAL/
+
+# OJS runtime cache
+cache/*.php
+cache/t_cache/
+cache/t_compile/
+cache/t_config/
+cache/opcache/
+cache/fc-*.php
+cache/wc-*.html
+!cache/.htaccess
+!cache/t_cache/.htaccess
+!cache/t_compile/.htaccess
+!cache/t_config/.htaccess
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
