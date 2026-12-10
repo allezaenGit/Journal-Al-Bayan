@@ -1,35 +1,60 @@
-# Open Journal Systems
+# PT. Al-Bayan Publikasi Nusantara (Al-Bayan Institute) — OJS Platform
 
-[![Build Status](https://app.travis-ci.com/pkp/ojs.svg?branch=main)](https://app.travis-ci.com/pkp/ojs)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/pkp/ojs/badges/quality-score.png?b=main)](https://scrutinizer-ci.com/g/pkp/ojs/?branch=main)
+**PT. Al-Bayan Publikasi Nusantara (Al-Bayan Institute)** is an Indonesian academic publisher based in Probolinggo, East Java, offering peer-reviewed, open-access journals across Islamic studies, education, and multidisciplinary fields.
 
-Open Journal Systems (OJS) is open source software developed by the [Public Knowledge Project](https://pkp.sfu.ca/) to manage scholarly journals. [Learn More](https://pkp.sfu.ca/software/ojs/)
+- **Official Portal:** [https://albaayaninstitute.org/](https://albaayaninstitute.org/)
+- **Platform:** Open Journal Systems (OJS) `3.4.0.8`
+- **Theme:** `defaultManuscript` (child theme of OJS `default`)
 
-## Usage
+---
 
-Read one of these guides to get started using OJS:
+## Published Journals
 
-- Read the [Admin Guide](https://docs.pkp.sfu.ca/admin-guide/) to learn how to install and configure the application from an official release package. Use this guide to deploy to production.
-- Read the [Getting Started](https://docs.pkp.sfu.ca/dev/documentation/en/getting-started) guide to learn how to install the application from this source repository. Use this guide for local development.
+| No | Journal Title | Focus / Scope | Link |
+|---:|---|---|---|
+| 1 | **An-Nasyi'in: Jurnal Ilmu Pendidikan** | Educational technology, curriculum, leadership, and Islamic/higher education (biannual: June & December; E-ISSN 3124-9272; indexed in Google Scholar, Garuda, Dimensions, BASE, ROAD) | [annasyiin](https://albaayaninstitute.org/index.php/annasyiin) |
+| 2 | **Edu-Islamika: Journal of Education and Islamic Studies** | Research, conceptual studies, and critical perspectives in education and Islamic studies | [edu-islamika](https://albaayaninstitute.org/index.php/edu-islamika) |
+| 3 | **Dirasat al-Hadith** | Hadith Sciences | [dirasat](https://albaayaninstitute.org/index.php/dirasat) |
+| 4 | **Al-Mashadir** | Quranic Sciences and Tafsir | [al-mashadir](https://albaayaninstitute.org/index.php/al-mashadir) |
+| 5 | **Al-Furqon** | Islamic Economics, Management, and Finance | [al-furqon](https://albaayaninstitute.org/index.php/al-furqon) |
+| 6 | **Al-Mudabbir** | Islamic Education Management | [almudabbir](https://albaayaninstitute.org/index.php/almudabbir) |
+| 7 | **Ar-Raudhah** | Islamic Religious Education | [ar-raudhah](https://albaayaninstitute.org/index.php/ar-raudhah) |
+| 8 | **Jirer** | Islamic Religious Education Research | [jirer](https://albaayaninstitute.org/index.php/jirer) |
+| 9 | **Al-Kalimantan** | Kajian Keislaman | [alkalimantan](https://albaayaninstitute.org/index.php/alkalimantan) |
+| 10 | **Az-Zaida** | Ilmu Multidisiplin | [azzaida](https://albaayaninstitute.org/index.php/azzaida) |
+| 11 | **Al-Ulum** | Multidisciplinary Journal of Science | [alulum](https://albaayaninstitute.org/index.php/alulum) |
+| 12 | **Falsafa** | Pengabdian Kepada Masyarakat | [falsafa](https://albaayaninstitute.org/index.php/falsafa) |
 
-Visit our [Documentation Hub](https://docs.pkp.sfu.ca/) for user guides, tutorials, and technical documentation.
+---
 
-## Bugs / Feature Requests
+## Repository Structure
 
-> ⚠️ If you have found a security risk or vulnerability, please read our [security policy](SECURITY.md).
+- `plugins/themes/defaultManuscript/` — Active journal child theme
+- `public/` — Public journal assets (headers, logos, issue covers, custom stylesheets)
+- `images/` — Shared publisher & indexing badge images
+- `config.TEMPLATE.inc.php` — Base configuration template (copy to `config.inc.php` for deployment)
 
-All issues should be filed at the [pkp/pkp-lib](https://github.com/pkp/pkp-lib/issues/) repository. Feature requests can be made at our [Community Forum](https://forum.pkp.sfu.ca/). Learn more about how to [report a problem](https://docs.pkp.sfu.ca/dev/contributors/#report-a-problem).
+> **Note:** `config.inc.php`, `ojsdata/`, `OLD_JOURNAL/`, and runtime `cache/` files are excluded via `.gitignore` for security and repository size.
 
-## Community Code of Conduct
+---
 
-This repository is a PKP community space. All activities here are governed by [PKP's Code of Conduct](https://pkp.sfu.ca/code-of-conduct/). Please review the Code and help us create a welcoming environment for all participants.
+## Local Development & Deployment Setup
 
-## Contributions
+1. Copy `config.TEMPLATE.inc.php` to `config.inc.php` and configure:
+   - `[general]`: `installed = On`, `base_url`, `allowed_hosts`, `time_zone = "Asia/Jakarta"`
+   - `[database]`: `driver = mysqli`, `host`, `username`, `password`, `name`
+   - `[files]`: `files_dir` pointing to the OJS data directory (`ojsdata` — keep outside webroot or protected with `.htaccess` `Require all denied` in production)
+   - `[security]`: `force_ssl = On` and `force_login_ssl = On` for HTTPS production environments
+   - `[oai]`: `oai = On`
+2. Import the database dump and verify schema compatibility:
+   ```bash
+   php tools/upgrade.php check
+   ```
+3. Ensure the `googleScholar` generic plugin is enabled and test article pages for `citation_*` meta tags as well as `index.php/<journal>/oai?verb=Identify`.
 
-Read the [Contributor's Guide](https://docs.pkp.sfu.ca/dev/contributors/) to learn how to make a pull request. This document describes our code formatting guidelines as well as information about how we organize stable branches and submodules.
+---
 
-## License
+## Audit & Maintenance
 
-This software is released under the the GNU General Public License. See the file `docs/COPYING` included with this distribution for the terms of this license.
+This platform has been thoroughly analyzed, audited, and restored by **[Websiteku.id](https://www.websiteku.id)** — including clean OJS `3.4.0.8` core reconstruction, security & malware verification, broken `.htaccess` & asset recovery, and Google Scholar indexing readiness.
 
-Third parties are welcome to modify and redistribute OJS in entirety or parts according to the terms of this license. PKP also welcomes patches for improvements or bug fixes to the software.
